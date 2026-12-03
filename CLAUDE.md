@@ -9,7 +9,7 @@ Read the docs for the area you touch:
 - [docs/building-and-testing.md](docs/building-and-testing.md): before building, testing, changing CI, verifying a stack or profiling.
 - [docs/wrapper.md](docs/wrapper.md): before writing an application with the wrapper or changing `include/`.
 - [docs/zgal.md](docs/zgal.md): before writing ZGAL or changing its compiler (`dsl/`); it points to the reference.
-- [editors/vscode/README.md](editors/vscode/README.md): before changing the VS Code extension (highlighting, snippets).
+- [editors/vscode/README.md](editors/vscode/README.md): before changing the VS Code extension (highlighting, snippets, Problems on save).
 - [docs/web.md](docs/web.md): before changing the web backend (`web/`) or testing pages in browsers.
 - [docs/consumers.md](docs/consumers.md): before changing public APIs, web output, page markup or the docs.
 - [docs/MIGRATING.md](docs/MIGRATING.md): when porting code written against the pre-refactor wrapper.

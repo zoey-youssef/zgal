@@ -1,7 +1,7 @@
 {
   "name": "zgal",
   "displayName": "ZGAL",
-  "description": "ZGAL language support: highlighting and snippets",
+  "description": "ZGAL language support: highlighting, snippets and the compiler's errors on save",
   "publisher": "zgal",
   "version": "0.1.0",
   "private": true,
@@ -10,7 +10,18 @@
   },
   "categories": [
     "Programming Languages",
-    "Snippets"
+    "Snippets",
+    "Linters"
+  ],
+  "main": "./src/extension.js",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "Checking a file runs the workspace's ZGAL compiler (dsl/zgal.rkt) with zgal.racketPath."
+    }
+  },
+  "activationEvents": [
+    "onLanguage:zgal"
   ],
   "contributes": {
     "languages": [
@@ -33,7 +44,24 @@
         "language": "zgal",
         "path": "./snippets/zgal.json"
       }
-    ]
+    ],
+    "configuration": {
+      "title": "ZGAL",
+      "properties": {
+        "zgal.compilerPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "markdownDescription": "The ZGAL compiler, `dsl/zgal.rkt` of a ZGAL checkout (absolute, or relative to the workspace folder). Empty: the nearest `dsl/zgal.rkt`, `zgal/dsl/zgal.rkt` or `external/zgal/dsl/zgal.rkt` walking up from the file."
+        },
+        "zgal.racketPath": {
+          "type": "string",
+          "default": "racket",
+          "scope": "machine-overridable",
+          "markdownDescription": "The `racket` executable that runs the compiler."
+        }
+      }
+    }
   },
   "scripts": {
     "test": "node --test --test-reporter=spec \"test/*.test.js\""
