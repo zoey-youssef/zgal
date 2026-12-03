@@ -16,6 +16,7 @@ each test covers. This page holds only what isn't there.
 
 ## Writing ZGAL
 
+- To write it in VS Code, install the extension in `editors/vscode` ([its README](../editors/vscode/README.md)).
 - Prefer ZGAL for new applications; every example uses it. Prefer a program (`(main ...)`, built by
   `zgal.mk`'s `zgal-program`) to a handwritten `main`, the standard library to your own functions,
   and loops of nodes to `extern` nodes where ZGAL has the nodes.

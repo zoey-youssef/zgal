@@ -1,7 +1,8 @@
 # Builds each commit (the examples and both test programs) and runs the tests that need no Vulkan
-# device of their own: the CPU tests, and ZGAL's compiler tests with its docs (goldens, glslc, C++
-# compile checks, WGSL checked by Dawn on lavapipe). Its token can't post statuses: ci.yml posts
-# each commit's "cpu" status from its job's conclusion, found by the job's name.
+# device of their own: the CPU tests, ZGAL's compiler tests with its docs (goldens, glslc, C++
+# compile checks, WGSL checked by Dawn on lavapipe) and the VS Code extension's tests. Its token
+# can't post statuses: ci.yml posts each commit's "cpu" status from its job's conclusion, found by
+# the job's name.
 name: cpu
 on:
   workflow_call:
@@ -61,6 +62,16 @@ jobs:
       - name: Pre-push hook and GPU lock tests
         timeout-minutes: 5
         run: make test-tools
+
+      # Commits from before the extension have no test-editor target
+      - name: VS Code extension tests
+        timeout-minutes: 5
+        run: |
+          if grep -q '^test-editor:' Makefile; then
+            make test-editor
+          else
+            echo "No VS Code extension in this commit"
+          fi
 
       # The tests print summaries; their full output is in build/logs
       - name: Upload the test logs

@@ -1,0 +1,36 @@
+;; A line comment
+#| A block comment #| nested |# still in it |#
+(import random)
+(import "shared.zgal")
+
+(struct Light
+  (direction vec3)
+  (count uint))
+
+(define scale 2.5)
+(define (brighten [c : vec3] [amount : float]) : vec3
+  (* c (+ 1.0 amount)))
+
+(compute-material Fill
+  (workgroup 64)
+  (bindings
+   (buffer (buffer-array float)))
+  (compute
+   (let* ([i globalInvocationId.x])
+     (when (< i 10)
+       (write! (at buffer i) (max (unitFloat i) PI))))))
+
+(graph Frame
+  (parameter headless bool)
+  (image offscreen rgba8-srgb (surface 1.0) #:frames per-frame #:when headless)
+  (dispatch fill filling)
+  (draw show screen showing 3))
+
+(main App
+  (about "A \"quoted\" string")
+  (timestep #:max 1/30 #:fixed 1/60)
+  (flag headless "--headless" "no window" #t #f))
+
+(graph Inputs
+  (input eye (per-frame vec3))
+  (input note (extern uint)))

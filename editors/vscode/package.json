@@ -1,0 +1,45 @@
+{
+  "name": "zgal",
+  "displayName": "ZGAL",
+  "description": "ZGAL language support: highlighting and snippets",
+  "publisher": "zgal",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "zgal",
+        "aliases": ["ZGAL", "zgal"],
+        "extensions": [".zgal"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "zgal",
+        "scopeName": "source.zgal",
+        "path": "./syntaxes/zgal.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "zgal",
+        "path": "./snippets/zgal.json"
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node --test --test-reporter=spec \"test/*.test.js\""
+  },
+  "devDependencies": {
+    "vscode-oniguruma": "2.0.1",
+    "vscode-textmate": "9.4.0"
+  }
+}

@@ -674,7 +674,19 @@ docs: $(ZGAL_COMPILED)
 test-tools:
 	$(RUN_TEST) tests/tools/hook-test.sh
 
-test: test-cpu test-gpu test-dsl test-web test-tools
+# The VS Code extension's tests (editors/vscode; no GPU needed): its grammar, snippets, diagnostics
+# and lookups, run with its test packages, which npm ci installs
+EDITOR_DIR = editors/vscode
+EDITOR_PACKAGES = $(EDITOR_DIR)/node_modules/.package-lock.json
+
+$(EDITOR_PACKAGES): $(EDITOR_DIR)/package.json $(EDITOR_DIR)/package-lock.json
+	cd $(EDITOR_DIR) && $(NPM) ci
+	@touch $@
+
+test-editor: $(ZGAL_COMPILED) $(EDITOR_PACKAGES)
+	$(RUN_TEST) $(NODE) --test --test-reporter=spec $(TEST_ARGS) '$(EDITOR_DIR)/test/*.test.js'
+
+test: test-cpu test-gpu test-dsl test-web test-tools test-editor
 
 SCREENSHOT_DIR = $(TEST_DIR)/gpu/approved
 
@@ -685,7 +697,7 @@ approve-screenshots:
 	done
 	@find $(SCREENSHOT_DIR) -name '*.flip.png' -delete 2>/dev/null || true
 
-.PHONY: clean examples shaders test test-cpu test-gpu test-dsl test-web test-decode test-tools test-pages web docs approve-screenshots test-example-image_filter test-example-particles test-example-scene test-example-raymarch test-examples test-main bench run-bench test-bench
+.PHONY: clean examples shaders test test-cpu test-gpu test-dsl test-web test-decode test-tools test-editor test-pages web docs approve-screenshots test-example-image_filter test-example-particles test-example-scene test-example-raymarch test-examples test-main bench run-bench test-bench
 .PHONY: test-example-image_filter-steps test-main-steps test-bench-steps test-dsl-steps \
 	test-web-steps test-decode-steps test-pages-steps
 

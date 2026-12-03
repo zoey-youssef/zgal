@@ -79,6 +79,8 @@ from `PATH` (the Vulkan SDK's locally), for the web tests too.
   every generated WGSL module with it, as Firefox validates WGSL ([web.md](web.md#tests)).
 - `make test-tools`: tests the pre-push hook and the GPU lock (`tests/tools/hook-test.sh`, no GPU
   needed; `make test` includes it).
+- `make test-editor`: tests the VS Code extension (`editors/vscode`, no GPU needed; `make test`
+  includes it), installing its test packages first ([its README](../editors/vscode/README.md#tests)).
 - `make run-bench`: times ZGAL's library kernels (`tools/bench`; see "Profiling").
 - `zgal.mk`: the make rules building ZGAL programs (`zgal-rule`, `zgal-program`), which the Makefile
   and other projects' Makefiles include.
@@ -122,7 +124,7 @@ commit; the hook blocks the push instead:
 
 | Check | Where | Runs | Device |
 |---|---|---|---|
-| `cpu` | [cpu.yml](../.github/workflows/cpu.yml) | builds the examples and both test programs; `make test-cpu`, `make test-dsl`, `make test-tools` | no Vulkan tests; Dawn on lavapipe checks ZGAL's WGSL (naga's too) |
+| `cpu` | [cpu.yml](../.github/workflows/cpu.yml) | builds the examples and both test programs; `make test-cpu`, `make test-dsl`, `make test-tools`, `make test-editor` | no Vulkan tests; Dawn on lavapipe checks ZGAL's WGSL (naga's too) |
 | `web` | [web.yml](../.github/workflows/web.yml) | `make test-web BROWSERS="chromium firefox" FIREFOX_PAGES=all` | Dawn under Node on lavapipe; Chromium's headless shell on SwiftShader; Firefox 160.0.1 (Mozilla's tarball, SHA-256 checked) on lavapipe |
 | `gpu` | [gpu.yml](../.github/workflows/gpu.yml) | `make test-gpu`, `make -k test-examples` | lavapipe, validation and synchronization validation required |
 | pre-push hook | [tools/git-hooks/pre-push](../tools/git-hooks/pre-push), on the Mac | builds, then `make -k test-gpu test-examples test-web BROWSERS="chromium firefox"` | MoltenVK; Dawn on Metal; Chromium, and Firefox on `FIREFOX_PAGES`' subset |

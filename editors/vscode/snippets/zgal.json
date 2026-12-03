@@ -1,0 +1,73 @@
+{
+  "Compute material": {
+    "prefix": "compute-material",
+    "description": "A compute material writing one element per invocation",
+    "body": [
+      "(compute-material ${1:Fill}",
+      "  (workgroup ${2:64})",
+      "  (bindings",
+      "   (${3:elements} (buffer-array ${4:float})))",
+      "  (push",
+      "   (${5:count} uint))",
+      "  (compute",
+      "   (let* ([i globalInvocationId.x])",
+      "     (when (< i ${5:count})",
+      "       (write! (at ${3:elements} i) ${0:(float i)})))))"
+    ]
+  },
+  "Graphics material": {
+    "prefix": "graphics-material",
+    "description": "A graphics material drawing a full-screen triangle (3 vertices, no vertex buffer)",
+    "body": [
+      "(graphics-material ${1:Show}",
+      "  (varyings",
+      "   (uv vec2))",
+      "  (outputs",
+      "   (${2:outColor} vec4))",
+      "  (vertex",
+      "   (let* ([corner (vec2 (bitand (shl vertexIndex 1) 2) (bitand vertexIndex 2))])",
+      "     (results #:position (vec4 (- (* corner 2.0) 1.0) 0.0 1.0) #:uv corner)))",
+      "  (fragment",
+      "   ${0:(vec4 uv 0.0 1.0)}))"
+    ]
+  },
+  "Graph": {
+    "prefix": "graph",
+    "description": "A graph with a compute dispatch and a draw to the surface",
+    "body": [
+      "(graph ${1:Frame}",
+      "  (parameter ${2:count} uint)",
+      "  (buffer ${3:elements} float ${2:count} #:frames shared)",
+      "  (target ${4:screen} (surface #:depth none))",
+      "  (material ${5:filling} ${6:Fill} ${3:elements} #:push ((count ${2:count})) #:invocations (${2:count}))",
+      "  (material ${7:showing} ${8:Show} #:cull none)",
+      "  (dispatch ${9:fill} ${5:filling})",
+      "  (draw ${10:show} ${4:screen} ${7:showing} 3)$0)"
+    ]
+  },
+  "App": {
+    "prefix": "app",
+    "description": "An app with state, a frame handler and the graph it runs",
+    "body": [
+      "(app ${1:App}",
+      "  (parameter ${2:count} uint)",
+      "  (state",
+      "   (${3:time} float 0.0))",
+      "  (on (frame dt)",
+      "    (with state #:${3:time} (+ state.${3:time} dt)))",
+      "  (run ${4:Frame}",
+      "    (${5:count} ${2:count}))$0)"
+    ]
+  },
+  "Main": {
+    "prefix": "main",
+    "description": "A program running an app in a window (headless with --frames)",
+    "body": [
+      "(main ${1:App}",
+      "  (about \"${2:What the program does}\")",
+      "  (window \"${3:Title}\" ${4:1280} ${5:720})",
+      "  (timestep #:max 1/30 #:fixed 1/60)",
+      "  (option ${6:count} \"--${7:count}\" \"${8:how many elements}\" #:default ${9:1024} #:range (1 1000000))$0)"
+    ]
+  }
+}

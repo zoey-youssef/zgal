@@ -3026,8 +3026,12 @@ This document is part of the language: change it in the same commit as the compi
        @tt{ZGAL_UPDATE_GOLDEN=1 raco test dsl/tests/golden-test.rkt} and review the difference.
        A change to what the index (@tt{@literal{--index-out}}) holds changes @tt{index-test.rkt}'s
        likewise.}
+ @item{The VS Code extension's grammar (@tt{editors/vscode/syntaxes}) lists every form, built-in
+       function, type, stage variable and standard library name: its test (@tt{make test-editor})
+       reads the @tt{#:literals} of this document's grammars and the compiler's lists, and fails
+       until a new one is added there too.}
  @item{@tt{make test-dsl} builds this document and runs the tests, and @tt{make test-web} the web
-       runtime's; @tt{make test} includes both.}
+       runtime's, and @tt{make test-editor} the extension's; @tt{make test} includes them.}
 ]
 
 @subsection{Tests}

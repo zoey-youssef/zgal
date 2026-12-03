@@ -1,0 +1,205 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "ZGAL",
+  "scopeName": "source.zgal",
+  "comment": "ZGAL's syntax. The name lists are the ones the reference (dsl/docs/zgal.scrbl) and the compiler define; test/grammar.test.js checks them against both. GLSL shader bodies live in their own files (a material's shaders clause), so nothing here is embedded GLSL.",
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#heads"
+    },
+    {
+      "include": "#atoms"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.semicolon.zgal",
+          "match": ";.*$"
+        },
+        {
+          "include": "#block-comment"
+        }
+      ]
+    },
+    "block-comment": {
+      "name": "comment.block.zgal",
+      "begin": "#\\|",
+      "end": "\\|#",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.comment.begin.zgal"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.comment.end.zgal"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#block-comment"
+        }
+      ]
+    },
+    "strings": {
+      "name": "string.quoted.double.zgal",
+      "begin": "\"",
+      "end": "\"",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.zgal"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.zgal"
+        }
+      },
+      "patterns": [
+        {
+          "name": "constant.character.escape.zgal",
+          "match": "\\\\."
+        }
+      ]
+    },
+    "heads": {
+      "comment": "Names in head position: a form's or a call's first element",
+      "patterns": [
+        {
+          "match": "(?<=[(\\[])(define)\\s+\\(\\s*([^\\s()\\[\\]{}\";]+)",
+          "captures": {
+            "1": {
+              "name": "keyword.declaration.zgal"
+            },
+            "2": {
+              "name": "entity.name.function.zgal"
+            }
+          }
+        },
+        {
+          "match": "(?<=[(\\[])(struct|vertex-format|graphics-material|compute-material|graph|app)\\s+([^\\s()\\[\\]{}\";]+)",
+          "captures": {
+            "1": {
+              "name": "keyword.declaration.zgal"
+            },
+            "2": {
+              "name": "entity.name.type.zgal"
+            }
+          }
+        },
+        {
+          "match": "(?<=[(\\[])(define)\\s+([^\\s()\\[\\]{}\";]+)",
+          "captures": {
+            "1": {
+              "name": "keyword.declaration.zgal"
+            },
+            "2": {
+              "name": "variable.other.constant.zgal"
+            }
+          }
+        },
+        {
+          "match": "(?<=[(\\[])(import)\\s+([^\\s()\\[\\]{}\";]+)",
+          "captures": {
+            "1": {
+              "name": "keyword.declaration.zgal"
+            },
+            "2": {
+              "name": "entity.name.namespace.zgal"
+            }
+          }
+        },
+        {
+          "comment": "A field or parameter, (name type): in a struct, push constants, varyings, outputs, shared variables, state or a graph's parameters. Forms taking a type aren't fields.",
+          "match": "(?<=[(\\[])(?!(?:buffer|buffer-array|data|per-frame|cpu|extern|stream|path|empty-data|array|uniform)(?=\\s))([^\\s()\\[\\]{}\\\";#]+)(?=\\s+(?:[uib]?vec[234]|mat[234]|u?int(?:8|16)?|float|bool|\\(array\\s)(?=[\\s()\\[\\]{}\\\";]|$))",
+          "captures": {
+            "1": {
+              "name": "variable.other.member.zgal"
+            }
+          }
+        },
+        {
+          "comment": "A binding, (name (kind ...)). An array of bindings is (array (kind ...)), not a binding named array.",
+          "match": "(?<=\\()(?!array\\s)([^\\s()\\[\\]{}\\\";#]+)(?=\\s+\\((?:array|texture|sampler|storage-image|buffer|buffer-array)\\s)",
+          "captures": {
+            "1": {
+              "name": "variable.other.member.zgal"
+            }
+          }
+        },
+        {
+          "name": "keyword.declaration.zgal",
+          "match": "(?<=[(\\[])(?:graphics-material|compute-material|vertex-format|extern-glsl|define|import|struct|graph|main|app)(?=[\\s()\\[\\]{}\";]|$)"
+        },
+        {
+          "name": "keyword.control.effect.zgal",
+          "match": "(?<=[(\\[])(?:atomic-compare-exchange!|set-frames-in-flight!|atomic-exchange!|buffer-barrier!|atomic-add!|atomic-and!|atomic-max!|atomic-min!|atomic-xor!|atomic-or!|run-once!|barrier!|discard!|resize!|return!|print!|store!|write!|quit!)(?=[\\s()\\[\\]{}\";]|$)"
+        },
+        {
+          "name": "support.function.texture.zgal",
+          "match": "(?<=[(\\[])(?:sample-compare|texture-size|image-load|image-size|sample-lod|sample|fetch)(?=[\\s()\\[\\]{}\";]|$)"
+        },
+        {
+          "name": "support.function.builtin.zgal",
+          "match": "(?<=[(\\[])(?:subgroupBallotExclusiveBitCount|subgroupBallotInclusiveBitCount|subgroupBallotBitCount|subgroupBroadcastFirst|subgroupExclusiveAdd|subgroupExclusiveAnd|subgroupExclusiveMax|subgroupExclusiveMin|subgroupExclusiveMul|subgroupExclusiveXor|subgroupInclusiveAdd|subgroupInclusiveAnd|subgroupInclusiveMax|subgroupInclusiveMin|subgroupInclusiveMul|subgroupInclusiveXor|subgroupExclusiveOr|subgroupInclusiveOr|subgroupShuffleXor|greaterThanEqual|subgroupAllEqual|floatBitsToUint|subgroupShuffle|uintBitsToFloat|floatBitsToInt|intBitsToFloat|subgroupBallot|lessThanEqual|subgroupElect|fwidthCoarse|determinant|faceforward|greaterThan|inversesqrt|subgroupAdd|subgroupAll|subgroupAnd|subgroupAny|subgroupMax|subgroupMin|subgroupMul|subgroupXor|dFdxCoarse|dFdyCoarse|fwidthFine|smoothstep|subgroupOr|normalize|roundEven|transpose|dFdxFine|dFdyFine|distance|lessThan|notEqual|degrees|findMSB|inverse|radians|reflect|refract|fwidth|length|acosh|asinh|atanh|clamp|cross|equal|floor|fract|round|trunc|acos|asin|atan|ceil|cosh|dFdx|dFdy|exp2|log2|sign|sinh|sqrt|step|tanh|abs|all|any|cos|dot|exp|log|max|min|mix|mod|pow|sin|tan)(?=[\\s()\\[\\]{}\";]|$)"
+        },
+        {
+          "name": "support.function.library.zgal",
+          "match": "(?<=[(\\[])(?:floatFromSortKey|floatSortKey|perspective|acesFilmic|intSortKey|srgbDecode|srgbEncode|luminance|unitFloat|pcgHash|lookAt|orbit|ortho)(?=[\\s()\\[\\]{}\";]|$)"
+        },
+        {
+          "name": "keyword.operator.zgal",
+          "match": "(?<=[(\\[])(?:remainder|bitand|bitnot|bitxor|bitor|not=|and|not|shl|shr|<=|>=|or|\\*|\\+|-|/|<|=|>)(?=[\\s()\\[\\]{}\";]|$)"
+        },
+        {
+          "name": "keyword.control.zgal",
+          "match": "(?<=[(\\[])(?:exclusive-scan|inclusive-scan|mouse-released|import-buffer|import-images|mouse-pressed|noperspective|storage-image|stream-buffer|stream-header|array-length|buffer-array|cursor-moved|import-image|key-released|vertex-input|attachments|buffer-file|draw-meshes|key-pressed|empty-data|image-file|positional|read-write|extent-of|parameter|per-frame|workgroup|bindings|constant|controls|dispatch|fragment|material|readback|scrolled|streamed|timestep|varyings|capture|collect|compute|outputs|results|sampler|shaders|surface|texture|uniform|buffer|extern|height|meshes|middle|option|reduce|shared|smooth|stream|target|unless|upload|values|vertex|window|about|array|begin|clear|color|count|depth|fixed|frame|image|input|model|range|right|state|while|width|write|cond|copy|data|draw|else|flag|flat|fold|left|let\\*|path|push|read|sort|when|with|add|cpu|for|max|min|run|sum|at|if|on)(?=[\\s()\\[\\]{}\";]|$)"
+        }
+      ]
+    },
+    "atoms": {
+      "patterns": [
+        {
+          "name": "constant.language.boolean.zgal",
+          "match": "(?<![^\\s()\\[\\]{}'`,])#(?:t|f|true|false)(?=[\\s()\\[\\]{}\";]|$)"
+        },
+        {
+          "name": "constant.other.keyword.zgal",
+          "match": "(?<![^\\s()\\[\\]{}'`,])#:[^\\s()\\[\\]{}\";]+"
+        },
+        {
+          "name": "constant.numeric.zgal",
+          "match": "(?<![^\\s()\\[\\]{}'`,])(?:#[xX][0-9a-fA-F]+|#[bB][01]+|[-+]?(?:\\d+/\\d+|\\d+\\.\\d*(?:[eE][-+]?\\d+)?|\\.\\d+(?:[eE][-+]?\\d+)?|\\d+(?:[eE][-+]?\\d+)?))(?=[\\s()\\[\\]{}\";]|$)"
+        },
+        {
+          "name": "storage.type.zgal",
+          "match": "(?<![^\\s()\\[\\]{}'`,])(?:uint16|bvec2|bvec3|bvec4|float|int16|ivec2|ivec3|ivec4|uint8|uvec2|uvec3|uvec4|bool|int8|mat2|mat3|mat4|uint|vec2|vec3|vec4|int)(?=[\\s()\\[\\]{}\";]|$)"
+        },
+        {
+          "name": "support.type.library.zgal",
+          "match": "(?<![^\\s()\\[\\]{}'`,])(?:DrawIndexedCommand|DispatchCommand|DrawCommand)(?=[\\s()\\[\\]{}\";]|$)"
+        },
+        {
+          "name": "support.constant.library.zgal",
+          "match": "(?<![^\\s()\\[\\]{}'`,])(?:TAU|PI)(?=[\\s()\\[\\]{}\\\";.]|$)"
+        },
+        {
+          "name": "variable.language.zgal",
+          "match": "(?<![^\\s()\\[\\]{}'`,])(?:subgroupInvocationId|globalInvocationId|localInvocationId|workgroupCount|instanceIndex|subgroupCount|subgroupSize|frontFacing|vertexIndex|workgroupId|subgroupId|fragCoord)(?=[\\s()\\[\\]{}\\\";.]|$)"
+        },
+        {
+          "name": "punctuation.separator.type.zgal",
+          "match": "(?<![^\\s()\\[\\]{}'`,]):(?=[\\s()\\[\\]{}\";]|$)"
+        }
+      ]
+    }
+  }
+}
