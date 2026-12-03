@@ -1,0 +1,41 @@
+;; index-test.rkt's file: definitions and references in one file and across an import
+(import color)
+(import "shared.zgal")
+
+(graphics-material Show
+  (push
+   (tint vec3))
+  (varyings
+   (uv vec2))
+  (outputs
+   (outColor vec4))
+  (vertex
+   (let* ([corner (vec2 (bitand vertexIndex 2) (bitand (shl vertexIndex 1) 2))])
+     (results #:position (vec4 (- (* corner 2.0) 1.0) 0.0 1.0) #:uv corner)))
+  (fragment
+   (vec4 (srgbEncode (brighten tint 0.5)) 1.0)))
+
+(graph Frame
+  (parameter dotCount uint)
+  (input speed (per-frame float))
+  (buffer dots Dot dotCount #:frames shared)
+  (target screen (surface #:depth none))
+  (material drift Drift dots #:push ((count dotCount) (speed speed)) #:invocations (dotCount))
+  (material show Show #:push ((tint (vec3 1.0 0.5 0.25))) #:cull none)
+  (dispatch move drift)
+  (draw draw screen show 3))
+
+(app Dots
+  (parameter dotCount uint)
+  (state
+   (speed float 0.01)
+   (paused bool #f))
+  (on (key-pressed space) (with state #:paused (not state.paused)))
+  (run Frame
+    (dotCount dotCount)
+    (speed (if state.paused 0.0 state.speed))))
+
+(main Dots
+  (about "Dots drifting")
+  (window "Dots" 640 480)
+  (option dotCount "--dots" "how many dots" #:default 1000 #:range (1 100000)))

@@ -1,0 +1,349 @@
+{
+ "definitions": [
+  {
+   "column": 9,
+   "container": null,
+   "file": "examples/simple/simple.zgal",
+   "id": 0,
+   "kind": "struct",
+   "length": 6,
+   "line": 6,
+   "name": "Camera"
+  },
+  {
+   "column": 4,
+   "container": "Camera",
+   "file": "examples/simple/simple.zgal",
+   "id": 1,
+   "kind": "field",
+   "length": 3,
+   "line": 7,
+   "name": "mvp"
+  },
+  {
+   "column": 16,
+   "container": null,
+   "file": "examples/simple/simple.zgal",
+   "id": 2,
+   "kind": "vertex-format",
+   "length": 6,
+   "line": 9,
+   "name": "Vertex"
+  },
+  {
+   "column": 4,
+   "container": "Vertex",
+   "file": "examples/simple/simple.zgal",
+   "id": 3,
+   "kind": "attribute",
+   "length": 8,
+   "line": 10,
+   "name": "position"
+  },
+  {
+   "column": 4,
+   "container": "Vertex",
+   "file": "examples/simple/simple.zgal",
+   "id": 4,
+   "kind": "attribute",
+   "length": 5,
+   "line": 11,
+   "name": "color"
+  },
+  {
+   "column": 4,
+   "container": "Vertex",
+   "file": "examples/simple/simple.zgal",
+   "id": 5,
+   "kind": "attribute",
+   "length": 8,
+   "line": 12,
+   "name": "texCoord"
+  },
+  {
+   "column": 20,
+   "container": null,
+   "file": "examples/simple/simple.zgal",
+   "id": 6,
+   "kind": "material",
+   "length": 8,
+   "line": 15,
+   "name": "Tutorial"
+  },
+  {
+   "column": 5,
+   "container": "Tutorial",
+   "file": "examples/simple/simple.zgal",
+   "id": 7,
+   "kind": "binding",
+   "length": 6,
+   "line": 18,
+   "name": "camera"
+  },
+  {
+   "column": 5,
+   "container": "Tutorial",
+   "file": "examples/simple/simple.zgal",
+   "id": 8,
+   "kind": "binding",
+   "length": 6,
+   "line": 19,
+   "name": "albedo"
+  },
+  {
+   "column": 5,
+   "container": "Tutorial",
+   "file": "examples/simple/simple.zgal",
+   "id": 9,
+   "kind": "binding",
+   "length": 13,
+   "line": 20,
+   "name": "albedoSampler"
+  },
+  {
+   "column": 5,
+   "container": "Tutorial",
+   "file": "examples/simple/simple.zgal",
+   "id": 10,
+   "kind": "varying",
+   "length": 9,
+   "line": 22,
+   "name": "fragColor"
+  },
+  {
+   "column": 5,
+   "container": "Tutorial",
+   "file": "examples/simple/simple.zgal",
+   "id": 11,
+   "kind": "varying",
+   "length": 12,
+   "line": 23,
+   "name": "fragTexCoord"
+  },
+  {
+   "column": 5,
+   "container": "Tutorial",
+   "file": "examples/simple/simple.zgal",
+   "id": 12,
+   "kind": "output",
+   "length": 8,
+   "line": 25,
+   "name": "outColor"
+  },
+  {
+   "column": 19,
+   "container": null,
+   "file": "examples/simple/simple.zgal",
+   "id": 13,
+   "kind": "material",
+   "length": 11,
+   "line": 35,
+   "name": "CopyTexture"
+  },
+  {
+   "column": 5,
+   "container": "CopyTexture",
+   "file": "examples/simple/simple.zgal",
+   "id": 14,
+   "kind": "binding",
+   "length": 6,
+   "line": 38,
+   "name": "source"
+  },
+  {
+   "column": 5,
+   "container": "CopyTexture",
+   "file": "examples/simple/simple.zgal",
+   "id": 15,
+   "kind": "binding",
+   "length": 13,
+   "line": 39,
+   "name": "sourceSampler"
+  },
+  {
+   "column": 5,
+   "container": "CopyTexture",
+   "file": "examples/simple/simple.zgal",
+   "id": 16,
+   "kind": "binding",
+   "length": 4,
+   "line": 40,
+   "name": "copy"
+  },
+  {
+   "column": 6,
+   "container": null,
+   "file": "examples/simple/simple.zgal",
+   "id": 17,
+   "kind": "app",
+   "length": 9,
+   "line": 49,
+   "name": "SimpleApp"
+  },
+  {
+   "column": 5,
+   "container": "SimpleApp",
+   "file": "examples/simple/simple.zgal",
+   "id": 18,
+   "kind": "state-field",
+   "length": 5,
+   "line": 51,
+   "name": "angle"
+  },
+  {
+   "column": 5,
+   "container": "SimpleApp",
+   "file": "examples/simple/simple.zgal",
+   "id": 19,
+   "kind": "state-field",
+   "length": 8,
+   "line": 52,
+   "name": "spinning"
+  }
+ ],
+ "file": "examples/simple/simple.zgal",
+ "imports": [],
+ "references": [
+  {
+   "column": 17,
+   "definition": 2,
+   "file": "examples/simple/simple.zgal",
+   "length": 6,
+   "line": 16
+  },
+  {
+   "column": 20,
+   "definition": 0,
+   "file": "examples/simple/simple.zgal",
+   "length": 6,
+   "line": 18
+  },
+  {
+   "column": 27,
+   "definition": 7,
+   "file": "examples/simple/simple.zgal",
+   "length": 6,
+   "line": 27
+  },
+  {
+   "column": 44,
+   "definition": 3,
+   "file": "examples/simple/simple.zgal",
+   "length": 8,
+   "line": 27
+  },
+  {
+   "column": 15,
+   "definition": 10,
+   "file": "examples/simple/simple.zgal",
+   "length": 9,
+   "line": 28
+  },
+  {
+   "column": 25,
+   "definition": 4,
+   "file": "examples/simple/simple.zgal",
+   "length": 5,
+   "line": 28
+  },
+  {
+   "column": 15,
+   "definition": 11,
+   "file": "examples/simple/simple.zgal",
+   "length": 12,
+   "line": 29
+  },
+  {
+   "column": 28,
+   "definition": 5,
+   "file": "examples/simple/simple.zgal",
+   "length": 8,
+   "line": 29
+  },
+  {
+   "column": 12,
+   "definition": 8,
+   "file": "examples/simple/simple.zgal",
+   "length": 6,
+   "line": 31
+  },
+  {
+   "column": 19,
+   "definition": 9,
+   "file": "examples/simple/simple.zgal",
+   "length": 13,
+   "line": 31
+  },
+  {
+   "column": 33,
+   "definition": 11,
+   "file": "examples/simple/simple.zgal",
+   "length": 12,
+   "line": 31
+  },
+  {
+   "column": 45,
+   "definition": 16,
+   "file": "examples/simple/simple.zgal",
+   "length": 4,
+   "line": 44
+  },
+  {
+   "column": 16,
+   "definition": 16,
+   "file": "examples/simple/simple.zgal",
+   "length": 4,
+   "line": 45
+  },
+  {
+   "column": 34,
+   "definition": 14,
+   "file": "examples/simple/simple.zgal",
+   "length": 6,
+   "line": 45
+  },
+  {
+   "column": 41,
+   "definition": 15,
+   "file": "examples/simple/simple.zgal",
+   "length": 13,
+   "line": 45
+  },
+  {
+   "column": 41,
+   "definition": 19,
+   "file": "examples/simple/simple.zgal",
+   "length": 8,
+   "line": 53
+  },
+  {
+   "column": 61,
+   "definition": 19,
+   "file": "examples/simple/simple.zgal",
+   "length": 8,
+   "line": 53
+  },
+  {
+   "column": 15,
+   "definition": 19,
+   "file": "examples/simple/simple.zgal",
+   "length": 8,
+   "line": 55
+  },
+  {
+   "column": 38,
+   "definition": 18,
+   "file": "examples/simple/simple.zgal",
+   "length": 5,
+   "line": 55
+  },
+  {
+   "column": 53,
+   "definition": 18,
+   "file": "examples/simple/simple.zgal",
+   "length": 5,
+   "line": 55
+  }
+ ],
+ "version": 1
+}

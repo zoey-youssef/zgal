@@ -1,0 +1,43 @@
+;; Imported by dots.zgal: index-test.rkt checks references across the import resolve here
+
+;; A dot's position and colour
+(struct Dot
+  (position vec2)
+  (color vec3))
+
+;; Brightens a colour
+(define (brighten [c : vec3] [amount : float]) : vec3
+  (* c (+ 1.0 amount)))
+
+;; Moves every dot along x
+(compute-material Drift
+  (workgroup 64)
+  (bindings
+   (dots (buffer-array Dot)))
+  (push
+   (count uint)
+   (speed float))
+  (compute
+   (let* ([i globalInvocationId.x]
+          [d (at dots i)])
+     (when (< i count)
+       (write! (at dots i) (with d #:position (+ d.position (vec2 speed 0.0))))))))
+
+;; Two materials with a function of the same name: each body's x is its own function's parameter
+(compute-material ScaleA
+  (workgroup 64)
+  (bindings
+   (values (buffer-array float)))
+  (define (f [x : float]) : float
+    (* x 2.0))
+  (compute
+   (write! (at values globalInvocationId.x) (f (at values globalInvocationId.x)))))
+
+(compute-material ScaleB
+  (workgroup 64)
+  (bindings
+   (values (buffer-array float)))
+  (define (f [x : float]) : float
+    (+ x 1.0))
+  (compute
+   (write! (at values globalInvocationId.x) (f (at values globalInvocationId.x)))))

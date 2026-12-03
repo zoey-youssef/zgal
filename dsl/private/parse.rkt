@@ -22,6 +22,7 @@
 
 (provide read-forms
          parse-program
+         expand-imports
          push-constant-limit
          library-directory)
 
@@ -859,8 +860,9 @@
 
 ;; The forms of the file at `source`, with each import replaced by the imported file's forms
 ;; (before it, as declarations come before their uses), and the imported files' paths. A file is
-;; imported once however many files import it.
-(define (expand-imports forms source)
+;; imported once however many files import it. on-import: called with each import's target (the
+;; module name's or path's syntax) and the imported file's complete path, for the index (index.rkt).
+(define (expand-imports forms source #:on-import [on-import void])
   (define imported (make-hash))   ; complete path -> #t
   (define order '())
   (define (expand forms directory chain)
@@ -891,6 +893,7 @@
                p]
               [else (zgal-error 'bad-import (second items) "expected a module name or a file's path, found ~a" (show (second items)))]))
           (define complete (simplify-path (path->complete-path file)))
+          (on-import (second items) complete)
           (cond
             [(member complete chain)
              (zgal-error 'bad-import form "~a imports itself, through ~a" (display-path complete)

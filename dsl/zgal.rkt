@@ -4,8 +4,11 @@
 ;;   racket dsl/zgal.rkt [--cpp-out DIR] [--glsl-out DIR] [--depfile FILE --dep-target TARGET] FILE.zgal
 ;;   racket dsl/zgal.rkt --web-out DIR [--glslc PATH] [--naga PATH] FILE.zgal
 ;;   racket dsl/zgal.rkt --check FILE.zgal
+;;
+;; --index-out FILE (with any of them) also writes the file's index, JSON, for editors.
 
-(require racket/cmdline
+(require json
+         racket/cmdline
          racket/file
          racket/list
          racket/string
@@ -51,6 +54,7 @@
   (define depfile #f)
   (define dep-target #f)
   (define check-only? #f)
+  (define index-out #f)
   (define glslc "glslc")
   (define naga "naga")
   (define source
@@ -65,6 +69,7 @@
      [("--depfile") file "Write a Makefile rule listing the inputs to FILE" (set! depfile file)]
      [("--dep-target") target "The target of the --depfile rule (default: the header)" (set! dep-target target)]
      [("--check") "Only check the file" (set! check-only? #t)]
+     [("--index-out") file "Write the file's definitions and references, JSON for editors, to FILE (when it checks)" (set! index-out file)]
      #:args (file) file))
 
   (unless (file-exists? source)
@@ -83,6 +88,8 @@
                     #:web-dir web-out
                     #:web-toolchain (web-toolchain glslc naga '())
                     #:check-only? check-only?))
+    (when index-out
+      (write-if-changed index-out (jsexpr->string (index-zgal source prog))))
     (define-values (web outputs) (partition (λ (o) (regexp-match? #rx"[.](wgsl|ts|html)$" (output-path o))) all-outputs))
     (when (and web-out (not check-only?))
       (for ([o (in-list web)]) (write-if-changed (output-path o) (output-text o)))

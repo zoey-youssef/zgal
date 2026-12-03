@@ -170,6 +170,7 @@ racket dsl/zgal.rkt [--cpp-out DIR] [--glsl-out DIR] [--depfile FILE [--dep-targ
 racket dsl/zgal.rkt --web-out DIR [--glslc PATH] [--naga PATH] FILE.zgal
 racket dsl/zgal.rkt --check FILE.zgal
 }
+Any of them also takes @tt{@literal{--index-out} FILE}.
 @itemlist[
  @item{@tt{@literal{--cpp-out} DIR} writes @tt{DIR/FILE.zgal.h}, and for a program
        @tt{DIR/FILE.zgal.main.cpp}.}
@@ -190,6 +191,18 @@ racket dsl/zgal.rkt --check FILE.zgal
        @secref["extern-glsl"]); by default they're found on @tt{PATH}.}
  @item{@tt{@literal{--check}} only checks the file. Shader bodies aren't read, so a missing body isn't
        reported.}
+ @item{@tt{@literal{--index-out} FILE} also writes, when the file checks, its index for editors (the
+       VS Code extension in @tt{editors/vscode} uses it for go to definition, references and
+       hover): JSON of every name the file and its imports define and every reference to one. It
+       has @tt{definitions}, each with an @tt{id} (its position in the list), @tt{name}, @tt{kind}
+       (e.g. @tt{function}, @tt{material}, @tt{graph}, @tt{buffer}, @tt{push-constant},
+       @tt{state-field}), @tt{container} (the name of the material, graph, app, struct or function
+       it belongs to, or @tt{null}), @tt{file} (absolute), @tt{line}, @tt{column} (both from 1) and
+       @tt{length} (of the name); @tt{references}, each with its @tt{definition}'s id and the same
+       @tt{file}, @tt{line}, @tt{column} and @tt{length}; and @tt{imports}, each with its
+       position and the imported file as @tt{target}. Names local to an expression
+       (@racket[let*] bindings, @racket[for] variables in expressions) and fields reached through a
+       dot (@tt{params.dt}) aren't indexed.}
 ]
 Files whose contents wouldn't change aren't rewritten, so their timestamps don't trigger rebuilds.
 Errors are printed as @tt{file:line:column: error: message [id]} and the exit status is 1.
@@ -2965,6 +2978,7 @@ Planned or being considered (none of it decided):
   (list @tt{dsl/private/layout.rkt} "std430 layouts, and which types each place accepts")
   (list @tt{dsl/private/features.rkt} "the device features (8- and 16-bit integers) materials need")
   (list @tt{dsl/private/names.rkt} "valid and reserved names")
+  (list @tt{dsl/private/index.rkt} "the index of a checked file's definitions and references, for editors (--index-out)")
   (list @tt{dsl/lib/} "the standard library's modules")
   (list @tt{dsl/lib/kernels/} "the compute library's materials, which graph.rkt instantiates (parse.rkt reads them)")
   (list @tt{dsl/private/errors.rkt} "the error catalog")
@@ -3009,7 +3023,9 @@ This document is part of the language: change it in the same commit as the compi
        and an example. The catalog is rendered above, and the tests check that every example
        reports its error and that the catalog lists exactly the errors the compiler raises.}
  @item{A change to generated code changes the golden files: regenerate them with
-       @tt{ZGAL_UPDATE_GOLDEN=1 raco test dsl/tests/golden-test.rkt} and review the difference.}
+       @tt{ZGAL_UPDATE_GOLDEN=1 raco test dsl/tests/golden-test.rkt} and review the difference.
+       A change to what the index (@tt{@literal{--index-out}}) holds changes @tt{index-test.rkt}'s
+       likewise.}
  @item{@tt{make test-dsl} builds this document and runs the tests, and @tt{make test-web} the web
        runtime's; @tt{make test} includes both.}
 ]
@@ -3041,6 +3057,9 @@ This document is part of the language: change it in the same commit as the compi
        @tt{npm ci}), and the golden GLSL bodies through glslc and naga to WGSL that Dawn accepts,
        with glslc's and naga's errors mapped to the sources, and the bindings and refusals of
        materials with GLSL bodies or calling GLSL functions under @tt{@literal{--web-out}}.}
+ @item{@tt{dsl/tests/index-test.rkt}: the index (@tt{@literal{--index-out}}) of
+       @tt{index/dots.zgal}, importing a file and the standard library, and of the simple example,
+       against @tt{index/expected}, and references across imports and in apps' scopes.}
  @item{@tt{dsl/tests/web-test.rkt}: what compiling for the web reports that Vulkan allows,
        that functions with @tt{image2D} parameters reach WGSL inlined, how a sampler that samples
        and compares, and a texture compared in one stage, are declared, and the web interface of

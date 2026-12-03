@@ -1,0 +1,818 @@
+{
+ "definitions": [
+  {
+   "column": 10,
+   "container": null,
+   "file": "dsl/lib/color.zgal",
+   "id": 0,
+   "kind": "function",
+   "length": 10,
+   "line": 4,
+   "name": "srgbEncode"
+  },
+  {
+   "column": 22,
+   "container": "srgbEncode",
+   "file": "dsl/lib/color.zgal",
+   "id": 1,
+   "kind": "parameter",
+   "length": 6,
+   "line": 4,
+   "name": "linear"
+  },
+  {
+   "column": 10,
+   "container": null,
+   "file": "dsl/lib/color.zgal",
+   "id": 2,
+   "kind": "function",
+   "length": 10,
+   "line": 8,
+   "name": "srgbDecode"
+  },
+  {
+   "column": 22,
+   "container": "srgbDecode",
+   "file": "dsl/lib/color.zgal",
+   "id": 3,
+   "kind": "parameter",
+   "length": 7,
+   "line": 8,
+   "name": "encoded"
+  },
+  {
+   "column": 10,
+   "container": null,
+   "file": "dsl/lib/color.zgal",
+   "id": 4,
+   "kind": "function",
+   "length": 9,
+   "line": 12,
+   "name": "luminance"
+  },
+  {
+   "column": 21,
+   "container": "luminance",
+   "file": "dsl/lib/color.zgal",
+   "id": 5,
+   "kind": "parameter",
+   "length": 6,
+   "line": 12,
+   "name": "linear"
+  },
+  {
+   "column": 10,
+   "container": null,
+   "file": "dsl/lib/color.zgal",
+   "id": 6,
+   "kind": "function",
+   "length": 10,
+   "line": 16,
+   "name": "acesFilmic"
+  },
+  {
+   "column": 22,
+   "container": "acesFilmic",
+   "file": "dsl/lib/color.zgal",
+   "id": 7,
+   "kind": "parameter",
+   "length": 1,
+   "line": 16,
+   "name": "x"
+  },
+  {
+   "column": 9,
+   "container": null,
+   "file": "dsl/tests/index/shared.zgal",
+   "id": 8,
+   "kind": "struct",
+   "length": 3,
+   "line": 4,
+   "name": "Dot"
+  },
+  {
+   "column": 4,
+   "container": "Dot",
+   "file": "dsl/tests/index/shared.zgal",
+   "id": 9,
+   "kind": "field",
+   "length": 8,
+   "line": 5,
+   "name": "position"
+  },
+  {
+   "column": 4,
+   "container": "Dot",
+   "file": "dsl/tests/index/shared.zgal",
+   "id": 10,
+   "kind": "field",
+   "length": 5,
+   "line": 6,
+   "name": "color"
+  },
+  {
+   "column": 10,
+   "container": null,
+   "file": "dsl/tests/index/shared.zgal",
+   "id": 11,
+   "kind": "function",
+   "length": 8,
+   "line": 9,
+   "name": "brighten"
+  },
+  {
+   "column": 20,
+   "container": "brighten",
+   "file": "dsl/tests/index/shared.zgal",
+   "id": 12,
+   "kind": "parameter",
+   "length": 1,
+   "line": 9,
+   "name": "c"
+  },
+  {
+   "column": 31,
+   "container": "brighten",
+   "file": "dsl/tests/index/shared.zgal",
+   "id": 13,
+   "kind": "parameter",
+   "length": 6,
+   "line": 9,
+   "name": "amount"
+  },
+  {
+   "column": 19,
+   "container": null,
+   "file": "dsl/tests/index/shared.zgal",
+   "id": 14,
+   "kind": "material",
+   "length": 5,
+   "line": 13,
+   "name": "Drift"
+  },
+  {
+   "column": 5,
+   "container": "Drift",
+   "file": "dsl/tests/index/shared.zgal",
+   "id": 15,
+   "kind": "binding",
+   "length": 4,
+   "line": 16,
+   "name": "dots"
+  },
+  {
+   "column": 5,
+   "container": "Drift",
+   "file": "dsl/tests/index/shared.zgal",
+   "id": 16,
+   "kind": "push-constant",
+   "length": 5,
+   "line": 18,
+   "name": "count"
+  },
+  {
+   "column": 5,
+   "container": "Drift",
+   "file": "dsl/tests/index/shared.zgal",
+   "id": 17,
+   "kind": "push-constant",
+   "length": 5,
+   "line": 19,
+   "name": "speed"
+  },
+  {
+   "column": 19,
+   "container": null,
+   "file": "dsl/tests/index/shared.zgal",
+   "id": 18,
+   "kind": "material",
+   "length": 6,
+   "line": 27,
+   "name": "ScaleA"
+  },
+  {
+   "column": 5,
+   "container": "ScaleA",
+   "file": "dsl/tests/index/shared.zgal",
+   "id": 19,
+   "kind": "binding",
+   "length": 6,
+   "line": 30,
+   "name": "values"
+  },
+  {
+   "column": 12,
+   "container": "ScaleA",
+   "file": "dsl/tests/index/shared.zgal",
+   "id": 20,
+   "kind": "material-function",
+   "length": 1,
+   "line": 31,
+   "name": "f"
+  },
+  {
+   "column": 15,
+   "container": "f",
+   "file": "dsl/tests/index/shared.zgal",
+   "id": 21,
+   "kind": "parameter",
+   "length": 1,
+   "line": 31,
+   "name": "x"
+  },
+  {
+   "column": 19,
+   "container": null,
+   "file": "dsl/tests/index/shared.zgal",
+   "id": 22,
+   "kind": "material",
+   "length": 6,
+   "line": 36,
+   "name": "ScaleB"
+  },
+  {
+   "column": 5,
+   "container": "ScaleB",
+   "file": "dsl/tests/index/shared.zgal",
+   "id": 23,
+   "kind": "binding",
+   "length": 6,
+   "line": 39,
+   "name": "values"
+  },
+  {
+   "column": 12,
+   "container": "ScaleB",
+   "file": "dsl/tests/index/shared.zgal",
+   "id": 24,
+   "kind": "material-function",
+   "length": 1,
+   "line": 40,
+   "name": "f"
+  },
+  {
+   "column": 15,
+   "container": "f",
+   "file": "dsl/tests/index/shared.zgal",
+   "id": 25,
+   "kind": "parameter",
+   "length": 1,
+   "line": 40,
+   "name": "x"
+  },
+  {
+   "column": 20,
+   "container": null,
+   "file": "dsl/tests/index/dots.zgal",
+   "id": 26,
+   "kind": "material",
+   "length": 4,
+   "line": 5,
+   "name": "Show"
+  },
+  {
+   "column": 5,
+   "container": "Show",
+   "file": "dsl/tests/index/dots.zgal",
+   "id": 27,
+   "kind": "push-constant",
+   "length": 4,
+   "line": 7,
+   "name": "tint"
+  },
+  {
+   "column": 5,
+   "container": "Show",
+   "file": "dsl/tests/index/dots.zgal",
+   "id": 28,
+   "kind": "varying",
+   "length": 2,
+   "line": 9,
+   "name": "uv"
+  },
+  {
+   "column": 5,
+   "container": "Show",
+   "file": "dsl/tests/index/dots.zgal",
+   "id": 29,
+   "kind": "output",
+   "length": 8,
+   "line": 11,
+   "name": "outColor"
+  },
+  {
+   "column": 8,
+   "container": null,
+   "file": "dsl/tests/index/dots.zgal",
+   "id": 30,
+   "kind": "graph",
+   "length": 5,
+   "line": 18,
+   "name": "Frame"
+  },
+  {
+   "column": 14,
+   "container": "Frame",
+   "file": "dsl/tests/index/dots.zgal",
+   "id": 31,
+   "kind": "graph-parameter",
+   "length": 8,
+   "line": 19,
+   "name": "dotCount"
+  },
+  {
+   "column": 10,
+   "container": "Frame",
+   "file": "dsl/tests/index/dots.zgal",
+   "id": 32,
+   "kind": "input",
+   "length": 5,
+   "line": 20,
+   "name": "speed"
+  },
+  {
+   "column": 11,
+   "container": "Frame",
+   "file": "dsl/tests/index/dots.zgal",
+   "id": 33,
+   "kind": "buffer",
+   "length": 4,
+   "line": 21,
+   "name": "dots"
+  },
+  {
+   "column": 11,
+   "container": "Frame",
+   "file": "dsl/tests/index/dots.zgal",
+   "id": 34,
+   "kind": "target",
+   "length": 6,
+   "line": 22,
+   "name": "screen"
+  },
+  {
+   "column": 13,
+   "container": "Frame",
+   "file": "dsl/tests/index/dots.zgal",
+   "id": 35,
+   "kind": "material",
+   "length": 5,
+   "line": 23,
+   "name": "drift"
+  },
+  {
+   "column": 13,
+   "container": "Frame",
+   "file": "dsl/tests/index/dots.zgal",
+   "id": 36,
+   "kind": "material",
+   "length": 4,
+   "line": 24,
+   "name": "show"
+  },
+  {
+   "column": 13,
+   "container": "Frame",
+   "file": "dsl/tests/index/dots.zgal",
+   "id": 37,
+   "kind": "dispatch",
+   "length": 4,
+   "line": 25,
+   "name": "move"
+  },
+  {
+   "column": 9,
+   "container": "Frame",
+   "file": "dsl/tests/index/dots.zgal",
+   "id": 38,
+   "kind": "draw",
+   "length": 4,
+   "line": 26,
+   "name": "draw"
+  },
+  {
+   "column": 6,
+   "container": null,
+   "file": "dsl/tests/index/dots.zgal",
+   "id": 39,
+   "kind": "app",
+   "length": 4,
+   "line": 28,
+   "name": "Dots"
+  },
+  {
+   "column": 14,
+   "container": "Dots",
+   "file": "dsl/tests/index/dots.zgal",
+   "id": 40,
+   "kind": "app-parameter",
+   "length": 8,
+   "line": 29,
+   "name": "dotCount"
+  },
+  {
+   "column": 5,
+   "container": "Dots",
+   "file": "dsl/tests/index/dots.zgal",
+   "id": 41,
+   "kind": "state-field",
+   "length": 5,
+   "line": 31,
+   "name": "speed"
+  },
+  {
+   "column": 5,
+   "container": "Dots",
+   "file": "dsl/tests/index/dots.zgal",
+   "id": 42,
+   "kind": "state-field",
+   "length": 6,
+   "line": 32,
+   "name": "paused"
+  }
+ ],
+ "file": "dsl/tests/index/dots.zgal",
+ "imports": [
+  {
+   "column": 9,
+   "file": "dsl/tests/index/dots.zgal",
+   "length": 5,
+   "line": 2,
+   "target": "dsl/lib/color.zgal"
+  },
+  {
+   "column": 9,
+   "file": "dsl/tests/index/dots.zgal",
+   "length": 13,
+   "line": 3,
+   "target": "dsl/tests/index/shared.zgal"
+  }
+ ],
+ "references": [
+  {
+   "column": 20,
+   "definition": 1,
+   "file": "dsl/lib/color.zgal",
+   "length": 6,
+   "line": 5
+  },
+  {
+   "column": 11,
+   "definition": 3,
+   "file": "dsl/lib/color.zgal",
+   "length": 7,
+   "line": 9
+  },
+  {
+   "column": 37,
+   "definition": 3,
+   "file": "dsl/lib/color.zgal",
+   "length": 7,
+   "line": 9
+  },
+  {
+   "column": 84,
+   "definition": 3,
+   "file": "dsl/lib/color.zgal",
+   "length": 7,
+   "line": 9
+  },
+  {
+   "column": 8,
+   "definition": 5,
+   "file": "dsl/lib/color.zgal",
+   "length": 6,
+   "line": 13
+  },
+  {
+   "column": 16,
+   "definition": 7,
+   "file": "dsl/lib/color.zgal",
+   "length": 1,
+   "line": 17
+  },
+  {
+   "column": 29,
+   "definition": 7,
+   "file": "dsl/lib/color.zgal",
+   "length": 1,
+   "line": 17
+  },
+  {
+   "column": 45,
+   "definition": 7,
+   "file": "dsl/lib/color.zgal",
+   "length": 1,
+   "line": 17
+  },
+  {
+   "column": 58,
+   "definition": 7,
+   "file": "dsl/lib/color.zgal",
+   "length": 1,
+   "line": 17
+  },
+  {
+   "column": 6,
+   "definition": 12,
+   "file": "dsl/tests/index/shared.zgal",
+   "length": 1,
+   "line": 10
+  },
+  {
+   "column": 15,
+   "definition": 13,
+   "file": "dsl/tests/index/shared.zgal",
+   "length": 6,
+   "line": 10
+  },
+  {
+   "column": 24,
+   "definition": 8,
+   "file": "dsl/tests/index/shared.zgal",
+   "length": 3,
+   "line": 16
+  },
+  {
+   "column": 18,
+   "definition": 15,
+   "file": "dsl/tests/index/shared.zgal",
+   "length": 4,
+   "line": 22
+  },
+  {
+   "column": 17,
+   "definition": 16,
+   "file": "dsl/tests/index/shared.zgal",
+   "length": 5,
+   "line": 23
+  },
+  {
+   "column": 20,
+   "definition": 15,
+   "file": "dsl/tests/index/shared.zgal",
+   "length": 4,
+   "line": 24
+  },
+  {
+   "column": 67,
+   "definition": 17,
+   "file": "dsl/tests/index/shared.zgal",
+   "length": 5,
+   "line": 24
+  },
+  {
+   "column": 8,
+   "definition": 21,
+   "file": "dsl/tests/index/shared.zgal",
+   "length": 1,
+   "line": 32
+  },
+  {
+   "column": 16,
+   "definition": 19,
+   "file": "dsl/tests/index/shared.zgal",
+   "length": 6,
+   "line": 34
+  },
+  {
+   "column": 46,
+   "definition": 20,
+   "file": "dsl/tests/index/shared.zgal",
+   "length": 1,
+   "line": 34
+  },
+  {
+   "column": 52,
+   "definition": 19,
+   "file": "dsl/tests/index/shared.zgal",
+   "length": 6,
+   "line": 34
+  },
+  {
+   "column": 8,
+   "definition": 25,
+   "file": "dsl/tests/index/shared.zgal",
+   "length": 1,
+   "line": 41
+  },
+  {
+   "column": 16,
+   "definition": 23,
+   "file": "dsl/tests/index/shared.zgal",
+   "length": 6,
+   "line": 43
+  },
+  {
+   "column": 46,
+   "definition": 24,
+   "file": "dsl/tests/index/shared.zgal",
+   "length": 1,
+   "line": 43
+  },
+  {
+   "column": 52,
+   "definition": 23,
+   "file": "dsl/tests/index/shared.zgal",
+   "length": 6,
+   "line": 43
+  },
+  {
+   "column": 66,
+   "definition": 28,
+   "file": "dsl/tests/index/dots.zgal",
+   "length": 2,
+   "line": 14
+  },
+  {
+   "column": 11,
+   "definition": 0,
+   "file": "dsl/tests/index/dots.zgal",
+   "length": 10,
+   "line": 16
+  },
+  {
+   "column": 23,
+   "definition": 11,
+   "file": "dsl/tests/index/dots.zgal",
+   "length": 8,
+   "line": 16
+  },
+  {
+   "column": 32,
+   "definition": 27,
+   "file": "dsl/tests/index/dots.zgal",
+   "length": 4,
+   "line": 16
+  },
+  {
+   "column": 16,
+   "definition": 8,
+   "file": "dsl/tests/index/dots.zgal",
+   "length": 3,
+   "line": 21
+  },
+  {
+   "column": 20,
+   "definition": 31,
+   "file": "dsl/tests/index/dots.zgal",
+   "length": 8,
+   "line": 21
+  },
+  {
+   "column": 19,
+   "definition": 14,
+   "file": "dsl/tests/index/dots.zgal",
+   "length": 5,
+   "line": 23
+  },
+  {
+   "column": 25,
+   "definition": 33,
+   "file": "dsl/tests/index/dots.zgal",
+   "length": 4,
+   "line": 23
+  },
+  {
+   "column": 39,
+   "definition": 16,
+   "file": "dsl/tests/index/dots.zgal",
+   "length": 5,
+   "line": 23
+  },
+  {
+   "column": 45,
+   "definition": 31,
+   "file": "dsl/tests/index/dots.zgal",
+   "length": 8,
+   "line": 23
+  },
+  {
+   "column": 56,
+   "definition": 17,
+   "file": "dsl/tests/index/dots.zgal",
+   "length": 5,
+   "line": 23
+  },
+  {
+   "column": 62,
+   "definition": 32,
+   "file": "dsl/tests/index/dots.zgal",
+   "length": 5,
+   "line": 23
+  },
+  {
+   "column": 85,
+   "definition": 31,
+   "file": "dsl/tests/index/dots.zgal",
+   "length": 8,
+   "line": 23
+  },
+  {
+   "column": 18,
+   "definition": 26,
+   "file": "dsl/tests/index/dots.zgal",
+   "length": 4,
+   "line": 24
+  },
+  {
+   "column": 32,
+   "definition": 27,
+   "file": "dsl/tests/index/dots.zgal",
+   "length": 4,
+   "line": 24
+  },
+  {
+   "column": 18,
+   "definition": 35,
+   "file": "dsl/tests/index/dots.zgal",
+   "length": 5,
+   "line": 25
+  },
+  {
+   "column": 14,
+   "definition": 34,
+   "file": "dsl/tests/index/dots.zgal",
+   "length": 6,
+   "line": 26
+  },
+  {
+   "column": 21,
+   "definition": 36,
+   "file": "dsl/tests/index/dots.zgal",
+   "length": 4,
+   "line": 26
+  },
+  {
+   "column": 41,
+   "definition": 42,
+   "file": "dsl/tests/index/dots.zgal",
+   "length": 6,
+   "line": 33
+  },
+  {
+   "column": 59,
+   "definition": 42,
+   "file": "dsl/tests/index/dots.zgal",
+   "length": 6,
+   "line": 33
+  },
+  {
+   "column": 8,
+   "definition": 30,
+   "file": "dsl/tests/index/dots.zgal",
+   "length": 5,
+   "line": 34
+  },
+  {
+   "column": 6,
+   "definition": 31,
+   "file": "dsl/tests/index/dots.zgal",
+   "length": 8,
+   "line": 35
+  },
+  {
+   "column": 15,
+   "definition": 40,
+   "file": "dsl/tests/index/dots.zgal",
+   "length": 8,
+   "line": 35
+  },
+  {
+   "column": 6,
+   "definition": 32,
+   "file": "dsl/tests/index/dots.zgal",
+   "length": 5,
+   "line": 36
+  },
+  {
+   "column": 22,
+   "definition": 42,
+   "file": "dsl/tests/index/dots.zgal",
+   "length": 6,
+   "line": 36
+  },
+  {
+   "column": 39,
+   "definition": 41,
+   "file": "dsl/tests/index/dots.zgal",
+   "length": 5,
+   "line": 36
+  },
+  {
+   "column": 7,
+   "definition": 39,
+   "file": "dsl/tests/index/dots.zgal",
+   "length": 4,
+   "line": 38
+  },
+  {
+   "column": 11,
+   "definition": 40,
+   "file": "dsl/tests/index/dots.zgal",
+   "length": 8,
+   "line": 41
+  }
+ ],
+ "version": 1
+}

@@ -10,6 +10,7 @@
          "private/cpp-main.rkt"
          "private/errors.rkt"
          "private/glsl.rkt"
+         "private/index.rkt"
          "private/parse.rkt"
          "private/ts.rkt"
          "private/ts-main.rkt"
@@ -17,6 +18,7 @@
          "private/wgsl.rkt")
 
 (provide compile-zgal
+         index-zgal
          (struct-out output)
          (struct-out exn:zgal)
          (struct-out web-toolchain)
@@ -132,3 +134,12 @@
              (list (output path (emit-main prog (program-main prog) (header-file-name source) path))))
            '()))
      (values prog (append (list (output header-path (emit-header prog header-path))) main shaders web))]))
+
+;; The index of the file at `source` (text: its contents, or #f to read it), checked as prog (from
+;; compile-zgal): its definitions, references and imports, as a jsexpr (index.rkt). Changes nothing.
+(define (index-zgal source prog #:text [text #f])
+  (define forms (read-forms source (open-input-string (or text (file->string source)))))
+  (define imports '())
+  (define-values (all-forms _paths)
+    (expand-imports forms source #:on-import (λ (target complete) (set! imports (cons (cons target complete) imports)))))
+  (program-index source all-forms (reverse imports) prog))
