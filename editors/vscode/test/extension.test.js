@@ -1,5 +1,6 @@
 // The extension in a fake VS Code (fake-vscode.js) with the real compiler: Problems on open and
-// save, cleared when fixed or closed, and one message for a missing compiler
+// save, cleared when fixed or closed, one message for a missing compiler, and go to definition,
+// references and hover from the check's index and the reference
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -7,7 +8,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { load } = require('./fake-vscode');
-const { compiler, racket } = require('./helpers');
+const { compiler, racket, repository } = require('./helpers');
 
 async function until(condition, what, timeout = 60000) {
   const end = Date.now() + timeout;
@@ -79,3 +80,39 @@ for (const [name, configured, expected] of [
     }
   });
 }
+
+test('definition, references and hover', async () => {
+  const fake = load({ settings: { compilerPath: compiler, racketPath: racket } });
+  const dispose = activate(fake);
+  try {
+    const dots = path.join(repository, 'dsl', 'tests', 'index', 'dots.zgal');
+    const shared = path.join(repository, 'dsl', 'tests', 'index', 'shared.zgal');
+    const document = fake.document(dots);
+    fake.textDocuments.push(document);
+    const at = (line, column) => new fake.vscode.Position(line - 1, column - 1);
+    // Before a check, only the reference's docs
+    assert.equal(fake.providers.definition.provideDefinition(document, at(16, 23)), null);
+    fake.fire('open', document);
+    await until(() => fake.providers.definition.provideDefinition(document, at(16, 23)), 'the index');
+
+    // (brighten tint 0.5): the imported function
+    const definition = fake.providers.definition.provideDefinition(document, at(16, 23));
+    assert.equal(definition.uri.fsPath, shared);
+    assert.deepEqual([definition.range.start.line, definition.range.start.character], [8, 9]);
+    const imported = fake.providers.definition.provideDefinition(document, at(3, 12));
+    assert.equal(imported.uri.fsPath, shared);
+
+    const references = fake.providers.references.provideReferences(document, at(19, 14), { includeDeclaration: true });
+    assert.ok(references.length >= 3);
+    assert.ok(references.every((r) => r.uri.fsPath === dots));
+
+    const hover = (line, column) => fake.providers.hover.provideHover(document, at(line, column));
+    assert.match(hover(16, 23).contents.value, /\*function\* in shared\.zgal\n\nBrightens a colour$/);
+    // A form: the reference's text
+    assert.match(hover(25, 4).contents.value, /^```zgal\n\(dispatch name material/);
+    assert.match(hover(23, 72).contents.value, /`#:invocations \(x \[y \[z\]\]\)`, the invocations/);
+    assert.equal(hover(1, 1), null, 'a comment');
+  } finally {
+    dispose();
+  }
+});

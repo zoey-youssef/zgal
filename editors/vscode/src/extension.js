@@ -1,6 +1,8 @@
 // The extension: checks .zgal files with the compiler when they're opened and saved, showing its
-// errors as Problems. The work is in modules free of the vscode API (discovery, runner,
-// diagnostics), so a language server can reuse them; this file only connects them to VS Code.
+// errors as Problems and keeping the index each check writes, for go to definition, references and
+// hover. The work is in modules free of the vscode API (discovery, runner, diagnostics,
+// index-store, hover, reference-docs), so a language server can reuse them; this file only
+// connects them to VS Code.
 'use strict';
 const vscode = require('vscode');
 const fs = require('node:fs');
@@ -8,6 +10,12 @@ const path = require('node:path');
 const { findCompiler } = require('./discovery');
 const { CheckRunner } = require('./runner');
 const { diagnosticSpan } = require('./diagnostics');
+const { IndexStore } = require('./index-store');
+const { userHover } = require('./hover');
+const { ReferenceDocs } = require('./reference-docs');
+
+// Words as the language configuration has them (names with -, #:keywords), read from its one copy
+const wordPattern = new RegExp(require('../language-configuration.json').wordPattern);
 
 // What to tell the user for a run that failed without errors in the source (runner's problems)
 const problemAdvice = {
@@ -23,6 +31,8 @@ function activate(context) {
   const settings = (uri) => vscode.workspace.getConfiguration('zgal', uri);
   const runner = new CheckRunner({ racket: () => settings().get('racketPath') || 'racket' });
   const reported = new Map();
+  const indexes = new IndexStore();
+  const docs = new ReferenceDocs({ onError: (m) => output.appendLine(m) });
   // Messages shown once, until the condition clears
   const shown = new Set();
   const notify = (key, message) => {
@@ -41,14 +51,19 @@ function activate(context) {
     return findCompiler(document.uri.fsPath, compilerSetting(document));
   }
 
-  function lineText(file, line) {
+  // A file's lines: the editor's text when it's open, else the file's
+  function readLines(file) {
     const open = vscode.workspace.textDocuments.find((d) => d.uri.fsPath === file);
-    if (open) return line - 1 < open.lineCount ? open.lineAt(line - 1).text : '';
+    if (open) return open.getText().split(/\r?\n/);
     try {
-      return fs.readFileSync(file, 'utf8').split(/\r?\n/)[line - 1] || '';
+      return fs.readFileSync(file, 'utf8').split(/\r?\n/);
     } catch {
-      return '';
+      return null;
     }
+  }
+
+  function lineText(file, line) {
+    return (readLines(file) || [])[line - 1] || '';
   }
 
   // Each checked file's last Problems, by the file they're on (itself and the files it imports).
@@ -111,9 +126,47 @@ function activate(context) {
     }
     for (const key of [...shown]) if (key.endsWith(`:${found.compiler}`)) shown.delete(key);
     publish(file, result);
+    if (result.index) indexes.set(file, result.index);
   }
 
+  // ---- Go to definition, references, hover ----
+  const selector = { language: 'zgal', scheme: 'file' };
+  const toRange = (e) => new vscode.Range(e.line - 1, e.column - 1, e.line - 1, e.column - 1 + e.length);
+  const toLocation = (e) => new vscode.Location(vscode.Uri.file(e.file), toRange(e));
+  const found = (document, position) => indexes.at(document.uri.fsPath, position.line + 1, position.character + 1);
+
+  const definitionProvider = {
+    provideDefinition(document, position) {
+      const f = found(document, position);
+      if (!f) return null;
+      if (f.kind === 'import') return new vscode.Location(vscode.Uri.file(f.target), new vscode.Position(0, 0));
+      return toLocation(f.definition);
+    },
+  };
+  const referenceProvider = {
+    provideReferences(document, position, referenceContext) {
+      const f = found(document, position);
+      if (!f || f.kind === 'import') return null;
+      return indexes.references(f.definition, { includeDeclaration: referenceContext.includeDeclaration }).map(toLocation);
+    },
+  };
+  const hoverProvider = {
+    provideHover(document, position) {
+      const f = found(document, position);
+      if (f) return new vscode.Hover(new vscode.MarkdownString(userHover(f, readLines, { from: document.uri.fsPath })), toRange(f.range));
+      const range = document.getWordRangeAtPosition(position, wordPattern);
+      if (!range) return null;
+      const checkout = compilerFor(document);
+      const reference = checkout && docs.for(checkout.root);
+      const text = reference && reference.lookup(document.getText(range));
+      return text ? new vscode.Hover(new vscode.MarkdownString(text), range) : null;
+    },
+  };
+
   context.subscriptions.push(
+    vscode.languages.registerDefinitionProvider(selector, definitionProvider),
+    vscode.languages.registerReferenceProvider(selector, referenceProvider),
+    vscode.languages.registerHoverProvider(selector, hoverProvider),
     output,
     problems,
     { dispose: () => runner.dispose() },

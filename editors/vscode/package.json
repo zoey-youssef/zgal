@@ -1,7 +1,7 @@
 {
   "name": "zgal",
   "displayName": "ZGAL",
-  "description": "ZGAL language support: highlighting, snippets and the compiler's errors on save",
+  "description": "ZGAL language support: highlighting, snippets, the compiler's errors on save, go to definition, references and hover docs",
   "publisher": "zgal",
   "version": "0.1.0",
   "private": true,

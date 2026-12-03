@@ -3029,7 +3029,9 @@ This document is part of the language: change it in the same commit as the compi
  @item{The VS Code extension's grammar (@tt{editors/vscode/syntaxes}) lists every form, built-in
        function, type, stage variable and standard library name: its test (@tt{make test-editor})
        reads the @tt{#:literals} of this document's grammars and the compiler's lists, and fails
-       until a new one is added there too.}
+       until a new one is added there too. Its hover docs read this source at run time
+       (@tt{editors/vscode/src/scribble.js}, a reader for the Scribble used here): a new kind of
+       markup may need adding there; @tt{make test-editor} fails if it can't read this document.}
  @item{@tt{make test-dsl} builds this document and runs the tests, and @tt{make test-web} the web
        runtime's, and @tt{make test-editor} the extension's; @tt{make test} includes them.}
 ]
