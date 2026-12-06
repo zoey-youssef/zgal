@@ -7,6 +7,7 @@
          racket/string
          "ast.rkt"
          "builtins.rkt"
+         "common.rkt"
          "cpp-common.rkt"
          "graph.rkt"
          "writer.rkt")
@@ -44,9 +45,6 @@
   (match t
     [(scalar-t 'bool) "bool"]
     [_ (cpp-type t)]))
-
-(define (resolve t want)
-  (if (equal? t literal-type) (or want (scalar-t 'int)) t))
 
 (define (literal->cpp v t)
   (cond

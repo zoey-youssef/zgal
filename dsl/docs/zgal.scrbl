@@ -2999,6 +2999,7 @@ Planned or being considered (none of it decided):
   (list @tt{dsl/private/main.rkt} "reading and checking a program's main")
   (list @tt{dsl/private/cpp-main.rkt} "the C++ backend for mains")
   (list @tt{dsl/private/cpp-common.rkt} "C++ spellings the backend's modules share")
+  (list @tt{dsl/private/common.rkt} "helpers the C++ and TypeScript backends share")
   (list @tt{include/zgal/Runtime.h} "what the generated graphs use at runtime: FrameInfo, Uniform, Instance, addCountedDraw")
   (list @tt{include/zgal/Material.h} "what the generated materials share: their checks and shaders")
   (list @tt{include/zgal/App.h} "what the generated apps use: events, Timestep, RunMode")

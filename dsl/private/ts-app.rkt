@@ -9,18 +9,13 @@
          "app.rkt"
          "ast.rkt"
          "body.rkt"
+         "common.rkt"
          "errors.rkt"
          "ts-body.rkt"
          "ts-common.rkt")
 
 (provide emit-ts-app
          graph-input?)
-
-(define (lower-first s) (string-append (string-downcase (substring s 0 1)) (substring s 1)))
-
-;; Whether an app computes a graph's input once, when it's created: parameters and paths
-(define (computed-once? item)
-  (or (g-parameter? item) (and (g-input? item) (eq? (g-input-kind item) 'path))))
 
 ;; Whether an item is one of a graph's inputs, which C++ and TypeScript give its build
 (define (graph-input? item)

@@ -9,6 +9,7 @@
          racket/match
          racket/string
          "ast.rkt"
+         "common.rkt"
          "main.rkt"
          "ts-app.rkt"
          "ts-common.rkt")
@@ -65,8 +66,6 @@
 ;; An object literal of members, "{}" without any
 (define (ts-object members)
   (if (null? members) "{}" (format "{ ~a }" (string-join members ", "))))
-
-(define (lower-first s) (string-append (string-downcase (substring s 0 1)) (substring s 1)))
 
 ;; A TypeScript literal of an option's value
 (define (value-ts v type)

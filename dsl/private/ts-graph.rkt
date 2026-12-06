@@ -7,6 +7,7 @@
          racket/string
          "ast.rkt"
          "builtins.rkt"
+         "common.rkt"
          "errors.rkt"
          "graph.rkt"
          "ts-common.rkt")
@@ -29,9 +30,6 @@
 
 ;; ---------------------------------------------------------------------------------------------
 ;; Expressions
-
-(define (resolve t want)
-  (if (equal? t literal-type) (or want (scalar-t 'int)) t))
 
 (define (number-text v t)
   (match t

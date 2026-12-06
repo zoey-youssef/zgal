@@ -6,6 +6,7 @@
 (require racket/list
          racket/match
          "ast.rkt"
+         "common.rkt"
          "cpp-app.rkt"
          "cpp-common.rkt"
          "main.rkt"
@@ -13,8 +14,6 @@
 
 (provide emit-main-inputs!
          emit-main)
-
-(define (lower-first s) (string-append (string-downcase (substring s 0 1)) (substring s 1)))
 
 ;; Whether the program's C++ gives anything
 (define (cpp-inputs? m)

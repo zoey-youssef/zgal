@@ -9,6 +9,7 @@
          "app.rkt"
          "ast.rkt"
          "body.rkt"
+         "common.rkt"
          "cpp-common.rkt"
          "cpp-graph.rkt"
          "lower.rkt"
@@ -38,8 +39,6 @@
   (emit-statements! w stmts 'cpp "        ")
   (emit! w (format "        return ~a;" (print-expression value 'cpp)) #:at (texpr-loc e))
   (emit! w "    }" #:at where))
-
-(define (lower-first s) (string-append (string-downcase (substring s 0 1)) (substring s 1)))
 
 (define (emit-app! w prog a)
   (define name (app-name a))
@@ -429,10 +428,6 @@
            (function-decl-loc f)))
    (for*/list ([r (in-list (app-runs a))] [m (in-list (run-passthrough r))])
      (list (graph-item-name (car m)) (cdr m) (item-loc (car m))))))
-
-;; Whether an app computes a graph's input once, when it's created: parameters and paths
-(define (computed-once? item)
-  (or (g-parameter? item) (and (g-input? item) (eq? (g-input-kind item) 'path))))
 
 ;; How extern functions take a parameter: data by reference, as it's shared anyway
 (define (extern-parameter-type t)
