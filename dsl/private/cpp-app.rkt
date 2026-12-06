@@ -31,10 +31,7 @@
 ;; Emits a member function computing e: `signature {`, e's statements, `return value; }`. Bodies
 ;; read the state as `state`.
 (define (emit-body-function! w signature e where #:state [state-line #f])
-  (define n 0)
-  (define (fresh base)
-    (set! n (add1 n))
-    (format "zgal~a~a" (string-titlecase base) n))
+  (define fresh (fresh-maker))
   (define-values (stmts value) (lower e fresh))
   (emit! w (format "    ~a {" signature) #:at where)
   (when state-line (emit! w (string-append "        " state-line) #:at where))
@@ -444,10 +441,7 @@
 ;; initialState(): the state's fields' initial values, from the parameters
 (define (emit-initial-state! w a)
   (define state (app-state a))
-  (define n 0)
-  (define (fresh base)
-    (set! n (add1 n))
-    (format "zgal~a~a" (string-titlecase base) n))
+  (define fresh (fresh-maker))
   (emit! w "    State initialState() const {" #:at (struct-decl-loc state))
   (define field-values
     (for/list ([f (in-list (struct-decl-fields state))] [e (in-list (app-initial a))])

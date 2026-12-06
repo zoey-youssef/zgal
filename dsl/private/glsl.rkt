@@ -248,10 +248,7 @@
   (writer-text w))
 
 (define (emit-main! w s)
-  (define n 0)
-  (define (fresh base)
-    (set! n (add1 n))
-    (format "zgal~a~a" (string-titlecase base) n))
+  (define fresh (fresh-maker))
   (define-values (stmts results) (lower (zgal-shader-body s) fresh))
   (emit! w "void main() {" #:at (shader-loc s))
   (emit-statements! w stmts 'glsl "    ")

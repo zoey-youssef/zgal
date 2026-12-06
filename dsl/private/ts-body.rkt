@@ -252,13 +252,6 @@
          (ts-statements body inner)
          (list (format "~a}" indent)))]))))
 
-;; A counter of temporaries' spellings for one function
-(define (fresh-maker)
-  (define n 0)
-  (λ (base)
-    (set! n (add1 n))
-    (format "zgal~a~a" (string-titlecase base) n)))
-
 ;; Lines of a function or method computing e: `signature {`, e's statements, `return value; }`,
 ;; indented by indent. first-lines: lines its body starts with.
 (define (ts-body-function signature e indent #:first-lines [first-lines '()])

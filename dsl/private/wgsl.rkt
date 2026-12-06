@@ -1773,12 +1773,6 @@
                     (statement-lines st body inner)
                     (line "}")))]))))
 
-(define (fresh-maker)
-  (define n 0)
-  (λ (base)
-    (set! n (add1 n))
-    (format "zgal~a~a" (string-titlecase base) n)))
-
 ;; A call of a function: the variant for the depth textures given (call-signature), with a sampler
 ;; argument given as the variants the parameter uses and what describes it (sampler-properties)
 (define (print-user-call st f as)

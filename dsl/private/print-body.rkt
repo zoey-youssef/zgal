@@ -236,13 +236,6 @@
        (emit-statements! w body dialect inner)
        (line "}" l)])))
 
-;; A counter of temporaries' spellings for one function
-(define (fresh-maker)
-  (define n 0)
-  (λ (base)
-    (set! n (add1 n))
-    (format "zgal~a~a" (string-titlecase base) n)))
-
 (define (emit-function! w f dialect)
   (define fresh (fresh-maker))
   (define-values (stmts value) (lower (function-decl-body f) fresh))

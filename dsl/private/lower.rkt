@@ -16,6 +16,7 @@
          (struct-out s-effect)
          (struct-out s-while)
          lower
+         fresh-maker
          lower-if-as-statements?
          lower-function
          lower-stage)
@@ -28,6 +29,13 @@
 (struct s-effect (expression loc) #:transparent)           ; an expression evaluated for its effect
 ;; while: the condition's statements, then it; while it holds, body
 (struct s-while (condition-statements condition body loc) #:transparent)
+
+;; A counter of temporaries' spellings for one function or body: a fresh, which lower takes
+(define (fresh-maker)
+  (define n 0)
+  (λ (base)
+    (set! n (add1 n))
+    (format "zgal~a~a" (string-titlecase base) n)))
 
 ;; Whether an if expression (a t-if with a value) becomes statements assigning a temporary even
 ;; when its branches are expressions: for backends whose conditional expression can't give its type
