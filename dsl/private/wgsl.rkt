@@ -86,10 +86,6 @@
 (define (wgsl-name n)
   (if (set-member? wgsl-reserved-words n) (string-append "zgal_" n) n))
 
-;; An error for what WGSL (or WebGPU) can't express
-(define (web-error where fmt . args)
-  (apply zgal-error 'not-on-web where fmt args))
-
 ;; ---------------------------------------------------------------------------------------------
 ;; Types
 

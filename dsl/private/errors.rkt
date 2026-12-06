@@ -12,6 +12,7 @@
          (struct-out error-kind)
          stx->loc
          zgal-error
+         web-error
          error-catalog
          error-kind-ref
          format-zgal-error)
@@ -230,6 +231,10 @@
                          [(loc? where) where]
                          [else #f]))
   (raise (exn:zgal (apply format fmt args) (current-continuation-marks) id location)))
+
+;; An error for what the web backend (WGSL or WebGPU) can't express
+(define (web-error where fmt . args)
+  (apply zgal-error 'not-on-web where fmt args))
 
 ;; "file:line:column: error: message [id]", the format compilers use, so editors can jump to it
 (define (format-zgal-error e)

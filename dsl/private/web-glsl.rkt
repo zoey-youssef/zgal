@@ -58,9 +58,6 @@
 ;; succeeded, "" for nothing)
 (struct web-wgsl (text used warnings) #:transparent)
 
-(define (web-error where fmt . args)
-  (apply zgal-error 'not-on-web where fmt args))
-
 ;; The GLSL functions (extern-glsl) ZGAL shader s calls, directly or through ZGAL functions
 (define (glsl-functions-called prog s)
   (define declarations

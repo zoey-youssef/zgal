@@ -15,9 +15,6 @@
          webgpu-format
          ts-graph-expr)
 
-(define (web-error where fmt . args)
-  (apply zgal-error 'not-on-web where fmt args))
-
 ;; An object literal or type of members, written "{}" without any
 (define (ts-object members separator)
   (if (null? members) "{}" (format "{ ~a }" (string-join members separator))))
