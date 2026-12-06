@@ -4,12 +4,12 @@
 
 The Vulkan SDK, `glslc`, GLFW and GLM for the wrapper; Racket 8 (`racket` and `raco`, with
 Scribble, as in the main distribution) for ZGAL; Node 24 (which runs TypeScript) and npm for ZGAL's
-web backend, plus `curl` and `tar`, with which the build downloads the pinned
-[wasi-sdk](https://github.com/WebAssembly/wasi-sdk) the first time it builds the web runtime's image
-decoder (see below), and Rust's `cargo` (from [rustup](https://rustup.rs)), with which it builds the
-pinned [naga](https://github.com/gfx-rs/wgpu/tree/trunk/naga-cli) the first time ZGAL's tests or
-a web program with GLSL bodies need it (below). Development happens on an Apple M4 with MoltenVK
-([wrapper.md](wrapper.md#the-development-device) has what that means for code).
+web backend, plus `curl` and `tar` (for the pinned
+[wasi-sdk](https://github.com/WebAssembly/wasi-sdk) download) and Rust's `cargo` (from
+[rustup](https://rustup.rs); it builds the pinned
+[naga](https://github.com/gfx-rs/wgpu/tree/trunk/naga-cli)), both described below. Development
+happens on an Apple M4 with MoltenVK ([wrapper.md](wrapper.md#the-development-device) has what
+that means for code).
 
 `zgal.mk` finds the Vulkan headers and loader in `$VULKAN_SDK` when it's set (the SDK's
 `setup-env.sh` sets it), else in the system's paths: on macOS `/usr/local` (where the SDK's
@@ -63,7 +63,8 @@ from `PATH` (the Vulkan SDK's locally), for the web tests too.
   it), installing the web backend's npm packages (`web/`) first. `make docs` only builds the
   documentation: `build/docs/zgal.html`, and `build/docs/zgal.txt` to read in a terminal. It fails
   if scribble warns (e.g. an undefined `@secref`, otherwise rendered as "???") or the text output
-  has "???".
+  has "???". The compiler's tests include Dawn running under Node (Metal on the Mac), so locally
+  `make test-dsl` needs a GPU (on the Mac, the GPU lock applies) despite not being a "GPU" target.
 - `make test-web` and `make test-pages`: the web backend's tests ([web.md](web.md#tests); `make
   test` includes them), with pages in headless Chromium only unless `BROWSERS="chromium firefox"`
   (Firefox, headless too, uses the machine's GPU, lavapipe on Linux), and in Firefox only the pages

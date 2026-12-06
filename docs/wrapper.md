@@ -14,7 +14,7 @@ work on it. Code written against the pre-refactor API is ported with [MIGRATING.
 | `include/materials` | `Material`, `ComputeMaterial`, `GraphicsMaterial`, `MaterialBinding`, `Renderable`, `Mesh`, `MeshRenderable`, `AttachmentFormats` |
 | `include/graph` | `RenderGraph` (runtime), `Node`/`NodeBuilder`, the pure compiler (`GraphCompiler.h`) and synchronization state machine (`GraphSync.h`), `nodes/` (`RenderablesNode`, `DispatchNode`, `DispatchSequenceNode`, `IndirectDrawNode`, `ReadbackNode`, `BufferReadbackNode`) |
 | `include/targets` | `RenderTarget`, `Swapchain` |
-| `include/app` | `VulkanApp` (the only GLFW user) |
+| `include/app` | `VulkanApp` (window, input and frame loop) |
 | `include/glsl` | `bindless.glsl`, included by shaders (`glslc -I include/glsl`) |
 | `include/util` | `StbImageWrite.h`: `stb_image_write` without its deprecation warnings |
 

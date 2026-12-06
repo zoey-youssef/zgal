@@ -27,9 +27,9 @@ the decoder's native test helper, and Ubuntu's glslc (only there: the native too
 the SDK's). Locally, a consumer's first `make web` downloads wasi-sdk into
 `$(ZGAL_ROOT)/.cache` unless `WASI_SDK_PATH` names one
 ([building-and-testing.md](building-and-testing.md#requirements)).
-Both toolchains build naga with the runner's cargo (the version `setup-zgal/naga.sh` pins, cached;
-exported as `NAGA`): ZGAL's web backend compiles GLSL shaders with glslc and translates them with
-naga, so building a web program with GLSL bodies (`zgal.mk`'s `zgal-web-program`) needs both.
+Both toolchains build naga with the runner's cargo (cached; exported as `NAGA`), so building a web
+program with GLSL bodies (`zgal.mk`'s `zgal-web-program`) works; why it needs naga is in
+[building-and-testing.md](building-and-testing.md#requirements).
 `toolchain` is required, but GitHub doesn't
 enforce that for composite actions: a job that omits it fails in setup-zgal's first step.
 
@@ -44,7 +44,7 @@ unpushed changes. That script relies on:
 - `make web docs`. `make web` builds the image decoder with wasi-sdk, which the site's CI
   (`.github/actions/setup-build`, not setup-zgal) doesn't install: without `WASI_SDK_PATH`, each
   ZGAL checkout it builds in (`external/zgal`, and `external/vk_ppu/external/zgal` for
-  PPU) downloads its own into its `.cache` (curl and tar; about 600 MB unpacked each). Setting
+  PPU) downloads its own into its `.cache`. Setting
   `WASI_SDK_PATH` there, and `build-zgal`'s header listing wasi-sdk among its requirements, are the
   site's follow-ups;
 - the layout of `build/web/<name>/` for particles, scene and raymarch: `<name>.zgal.html`, its
