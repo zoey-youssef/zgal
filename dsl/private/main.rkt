@@ -15,7 +15,10 @@
 (provide parse-main
          builtin-flags
          main-flags
-         option-value-type)
+         option-value-type
+         given-parameters
+         metavar
+         help-text)
 
 ;; The options every generated main has (cpp-main.rkt), and those it has with a window or a
 ;; --capture
@@ -35,6 +38,30 @@
     [(scalar-t (and k (or 'int 'uint 'float))) k]
     [(opaque-t 'path) 'path]
     [_ #f]))
+
+;; The app's parameters no option sets, which the program's own code (C++ or TypeScript) gives
+(define (given-parameters m)
+  (for/list ([p (in-list (app-parameters (main-decl-app m)))]
+             #:unless (for/or ([o (in-list (main-decl-options m))])
+                        (or (eq? (main-option-parameter o) p) (equal? (main-option-given o) (field-name p)))))
+    p))
+
+;; What an option's help shows it takes: <name> for a positional, nothing for a flag, else its
+;; value's kind
+(define (metavar o)
+  (case (main-option-kind o)
+    [(positional) (format "<~a>" (field-name (main-option-parameter o)))]
+    [(flag) ""]
+    [else (case (option-value-type (main-option-parameter o))
+            [(int uint) "<integer>"] [(float) "<number>"] [(path) "<path>"])]))
+
+;; An option's help, with its range and default
+(define (help-text o)
+  (define notes
+    (filter values
+            (list (and (main-option-range o) (format "~a to ~a" (car (main-option-range o)) (cdr (main-option-range o))))
+                  (and (main-option-default o) (format "default ~a" (main-option-default o))))))
+  (if (null? notes) (main-option-help o) (format "~a (~a)" (main-option-help o) (string-join notes ", "))))
 
 ;; stx: the (main App clause ...) form. apps: the file's apps.
 (define (parse-main stx apps)

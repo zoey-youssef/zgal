@@ -5,7 +5,6 @@
 
 (require racket/list
          racket/match
-         racket/string
          "ast.rkt"
          "cpp-app.rkt"
          "cpp-common.rkt"
@@ -16,14 +15,6 @@
          emit-main)
 
 (define (lower-first s) (string-append (string-downcase (substring s 0 1)) (substring s 1)))
-
-;; The app's parameters no option sets, which the program's C++ gives
-(define (given-parameters m)
-  (define a (main-decl-app m))
-  (for/list ([p (in-list (app-parameters a))]
-             #:unless (for/or ([o (in-list (main-decl-options m))])
-                        (or (eq? (main-option-parameter o) p) (equal? (main-option-given o) (field-name p)))))
-    p))
 
 ;; Whether the program's C++ gives anything
 (define (cpp-inputs? m)
@@ -59,20 +50,6 @@
     [(int) (format "~a" v)]
     [(float) (let ([t (number->string (exact->inexact v))]) (string-append t (if (regexp-match? #rx"[.e]" t) "f" ".0f")))]
     [(path) (format "zgal::commandLinePath(~a)" (cpp-string v))]))
-
-(define (metavar o)
-  (case (main-option-kind o)
-    [(positional) (format "<~a>" (field-name (main-option-parameter o)))]
-    [else (case (option-value-type (main-option-parameter o))
-            [(int uint) "<integer>"] [(float) "<number>"] [(path) "<path>"])]))
-
-;; An option's help, with its range and default
-(define (help-text o)
-  (define notes
-    (filter values
-            (list (and (main-option-range o) (format "~a to ~a" (car (main-option-range o)) (cdr (main-option-range o))))
-                  (and (main-option-default o) (format "default ~a" (main-option-default o))))))
-  (if (null? notes) (main-option-help o) (format "~a (~a)" (main-option-help o) (string-join notes ", "))))
 
 ;; The text of the program's main, written to out-path. header: the generated header's file name.
 (define (emit-main prog m header out-path)

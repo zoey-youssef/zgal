@@ -29,13 +29,6 @@
 ;; scene.zgal's own TypeScript, defining mainInputs: scene.inputs.ts, beside it
 (define (ts-inputs-file-name source) (regexp-replace #rx"([.]zgal)?$" (file-name-of source) ".inputs.ts"))
 
-;; The app's parameters no option sets, which the program's TypeScript gives
-(define (given-parameters m)
-  (for/list ([p (in-list (app-parameters (main-decl-app m)))]
-             #:unless (for/or ([o (in-list (main-decl-options m))])
-                        (or (eq? (main-option-parameter o) p) (equal? (main-option-given o) (field-name p)))))
-    p))
-
 ;; What else the program's TypeScript gives: the app's extern functions and its graphs' inputs it
 ;; doesn't compute
 (define (given-members a)
@@ -81,20 +74,6 @@
     [(float) (number->string (real->double-flonum (floating-point-bytes->real (real->floating-point-bytes (exact->inexact v) 4))))]
     [(path) (format "zgal.commandLinePath(~a)" (ts-string v))]
     [else (format "~a" v)]))
-
-(define (metavar o)
-  (case (main-option-kind o)
-    [(positional) (format "<~a>" (field-name (main-option-parameter o)))]
-    [(flag) ""]
-    [else (case (option-value-type (main-option-parameter o))
-            [(int uint) "<integer>"] [(float) "<number>"] [(path) "<path>"])]))
-
-(define (help-text o)
-  (define notes
-    (filter values
-            (list (and (main-option-range o) (format "~a to ~a" (car (main-option-range o)) (cdr (main-option-range o))))
-                  (and (main-option-default o) (format "default ~a" (main-option-default o))))))
-  (if (null? notes) (main-option-help o) (format "~a (~a)" (main-option-help o) (string-join notes ", "))))
 
 ;; A parameter's value before the command line: its option's default, else false, 0 or ''
 (define (initial-value p options)
