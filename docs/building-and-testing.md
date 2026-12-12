@@ -78,8 +78,8 @@ from `PATH` (the Vulkan SDK's locally), for the web tests too.
 - `make naga`: builds naga ([Requirements](#requirements)) if it isn't installed; `make test-dsl`,
   `make test-web` and `make test-pages` do too. Besides translating GLSL, `make test-web` validates
   every generated WGSL module with it, as Firefox validates WGSL ([web.md](web.md#tests)).
-- `make test-tools`: tests the pre-push hook and the GPU lock (`tests/tools/hook-test.sh`, no GPU
-  needed; `make test` includes it).
+- `make test-tools`: tests the pre-push hook, the GPU detection and the GPU lock
+  (`tests/tools/hook-test.sh`, no GPU needed; `make test` includes it).
 - `make test-editor`: tests the VS Code extension (`editors/vscode`, no GPU needed; `make test`
   includes it), installing its test packages first ([its README](../editors/vscode/README.md#tests)).
 - `make run-bench`: times ZGAL's library kernels (`tools/bench`; see "Profiling").
@@ -236,7 +236,10 @@ Firefox on `FIREFOX_PAGES`' subset of the pages, while CI runs them all),
 printing only the summaries; any failure blocks the push. `git push --no-verify` skips
 it. It skips with a notice a push that only deletes refs, commits the remote already has (under its
 remote-tracking refs or the refs the push updates, e.g. a new branch at `main`), and a machine
-without `vulkaninfo` or whose `vulkaninfo --summary` lists no non-CPU device.
+without `vulkaninfo` or whose `vulkaninfo --summary` lists no non-CPU device
+(`tools/gpu-detect.sh`, which consumers' hooks [can call too](consumers.md#ppu-codeppu)). If that
+script can't run at all, the hook blocks the push ("couldn't look for a GPU") rather than skip the
+tests.
 
 It tests the pushed commit, not the pushing worktree's files: `tools/test-commit.sh` checks it out,
 detached, into the checkout's own worktree `<git common dir>/zgal-pre-push` (`.git/zgal-pre-push`;

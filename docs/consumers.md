@@ -33,6 +33,12 @@ program with GLSL bodies (`zgal.mk`'s `zgal-web-program`) works; why it needs na
 `toolchain` is required, but GitHub doesn't
 enforce that for composite actions: a job that omits it fails in setup-zgal's first step.
 
+Its pre-push hook can reuse two scripts from the submodule, so keep what they promise:
+- `external/zgal/tools/gpu-detect.sh` prints the GPU's name and exits 0, or prints why there is none
+  (also on stdout) and exits 1; any other status means it couldn't run.
+- `external/zgal/tools/gpu-lock.sh <command>` runs the command holding the machine-wide GPU lock and
+  exits with its status, or 2 if it can't take the lock.
+
 ## personal-site (`~/code/personal-site`)
 
 The site serves `/projects/vkPPU` and `/projects/zgal` (programs built for the web) and ZGAL's

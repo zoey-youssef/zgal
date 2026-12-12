@@ -1,9 +1,9 @@
 #!/bin/bash
-# Tests the pre-push hook (tools/git-hooks/pre-push, tools/test-commit.sh) and the GPU lock
-# (tools/gpu-lock.sh) without a GPU: pushes to a local bare repo from a scratch repo whose Makefile
-# stands in for the real targets, with a stub vulkaninfo first on PATH. Prints "PASS <case>" or
-# "FAIL <case>" (with the reason) per case, the format tools/run-test.sh counts; exits 1 if any
-# case fails.
+# Tests the pre-push hook (tools/git-hooks/pre-push, tools/test-commit.sh), the GPU detection
+# (tools/gpu-detect.sh) and the GPU lock (tools/gpu-lock.sh) without a GPU: pushes to a local bare
+# repo from a scratch repo whose Makefile stands in for the real targets, with a stub vulkaninfo
+# first on PATH. Prints "PASS <case>" or "FAIL <case>" (with the reason) per case, the format
+# tools/run-test.sh counts; exits 1 if any case fails.
 set -u
 
 src=$(cd "$(dirname "$0")/../.." && pwd)
@@ -166,6 +166,30 @@ if [ $status -eq 0 ] && [ "$(remote_sha no-vulkaninfo)" = "$c" ] && [ -z "$(reco
     pass no-vulkaninfo-skips-the-tests
 else
     fail no-vulkaninfo-skips-the-tests "status $status, recorded: $(recorded), output: $out"
+fi
+
+# The detection alone, as other projects' hooks call it: the GPU's name (not the CPU device listed
+# before it), or a reason and status 1
+detected=$("$src/tools/gpu-detect.sh") && detected="0 $detected" || detected="$? $detected"
+device cpu
+missing=$("$src/tools/gpu-detect.sh") && missing="0 $missing" || missing="$? $missing"
+device gpu
+if [ "$detected" = "0 Apple M4" ] && [ "$missing" = "1 no GPU Vulkan device found (vulkaninfo --summary)" ]; then
+    pass detect-names-the-gpu
+else
+    fail detect-names-the-gpu "with a GPU: $detected; without: $missing"
+fi
+
+# A detection that can't run blocks the push rather than skipping the tests
+cp -R "$src/tools" "$tmp/broken-tools" && rm "$tmp/broken-tools/gpu-detect.sh"
+git -C "$repo" config core.hooksPath "$tmp/broken-tools/git-hooks"
+push "$(fresh good):refs/heads/no-detect"
+git -C "$repo" config core.hooksPath "$src/tools/git-hooks"
+if [ $status -ne 0 ] && [ -z "$(remote_sha no-detect)" ] && [ -z "$(recorded)" ] &&
+    echo "$out" | grep -q "couldn't look for a GPU"; then
+    pass failed-detection-blocks-the-push
+else
+    fail failed-detection-blocks-the-push "status $status, recorded: $(recorded), output: $out"
 fi
 
 # A pre-push worktree deleted by hand is created again
